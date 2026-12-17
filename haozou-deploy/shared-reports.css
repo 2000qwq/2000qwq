@@ -1,0 +1,30 @@
+[hidden]{display:none!important}
+.shared-notice{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 19px;margin:0 0 20px;border:1px solid #c9daf0;background:#eaf2ff;color:#183e72;border-radius:12px;font-size:14px}
+.shared-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shared-notice .btn,.account-dialog .btn{font-size:13px;padding:9px 13px;gap:6px}
+.account-dialog{width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid #d5e1ef;border-radius:18px;padding:28px;background:#fff;color:#183450;box-shadow:0 20px 70px #142e5540}
+.account-dialog::backdrop{background:#12264280}
+.account-close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:25px;color:#526b83;cursor:pointer}
+.account-dialog h2{margin:0 25px 10px 0;font-size:24px}
+.account-dialog p{line-height:1.65;color:#50677c;font-size:14px}
+.account-dialog .account-name{font-size:19px;font-weight:700;color:#173c71;overflow-wrap:anywhere}
+.account-form{display:grid;gap:14px;margin:20px 0 12px}
+.account-form .field input{width:100%;height:43px;border:1px solid #cbd9e8;border-radius:8px;padding:0 11px;background:#f8fbff;color:#193654;font:inherit}
+.account-form .btn{justify-content:center}
+.account-dialog .account-error,.shared-error{color:#a32424;font-size:13px;margin:0}
+.account-tabs{margin-top:14px}
+.shared-more{margin:16px auto 0}
+#adminContent .admin-report{display:block}
+.shared-photo{margin:10px 0 0 46px;color:#245c9e;font-size:13px}
+.shared-photo summary{cursor:pointer;width:max-content}
+.shared-photo .admin-photo{margin:8px 0 0;max-width:min(420px,100%);max-height:260px}
+.shared-report-row{flex-wrap:wrap}
+.shared-report-row .shared-photo{flex-basis:calc(100% - 46px)}
+.report-meta{flex-wrap:wrap}
+#adminContent .records-heading .shared-actions{justify-content:flex-end}
+@media(max-width:620px){
+  .shared-notice{padding:13px;gap:10px}
+  .account-dialog{padding:22px}
+  .shared-photo{margin-left:0}
+  #adminContent .records-heading{align-items:flex-start;gap:10px;flex-wrap:wrap}
+}

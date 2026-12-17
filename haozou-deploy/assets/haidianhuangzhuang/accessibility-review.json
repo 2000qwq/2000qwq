@@ -1,0 +1,12 @@
+{
+  "说明": "逐段核验后填写。a、b 必须是 navigation.json 中的一条连线端点。未记录的连线一律视为通行条件未知。",
+  "记录格式": {
+    "a": "节点ID",
+    "b": "节点ID",
+    "stepFree": true,
+    "status": "available",
+    "source": "核验记录或运营方资料编号",
+    "verifiedAt": "YYYY-MM-DD"
+  },
+  "edges": []
+}

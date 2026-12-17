@@ -1,0 +1,12 @@
+{
+  "说明": "逐段核验后填写。a、b 为 navigation.json 中已有连线端点。未核验的连线保持为空。",
+  "记录格式": {
+    "a": "节点ID",
+    "b": "节点ID",
+    "stepFree": true,
+    "status": "available",
+    "source": "核验来源或记录编号",
+    "verifiedAt": "YYYY-MM-DD"
+  },
+  "edges": []
+}

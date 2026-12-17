@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8766
+      PUBLIC_ORIGIN: https://${HAOZOU_DOMAIN:?请先在 .env 填写域名}
+      HAOZOU_DB: /data/reports.sqlite
+      AMAP_KEY: ${AMAP_KEY:-}
+      AMAP_SECURITY_CODE: ${AMAP_SECURITY_CODE:-}
+    volumes:
+      - reports-data:/data
+    expose:
+      - "8766"
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      HAOZOU_DOMAIN: ${HAOZOU_DOMAIN:?请先在 .env 填写域名}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+volumes:
+  reports-data:
+  caddy-data:
+  caddy-config:

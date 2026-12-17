@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ruc",
+    "lines": [
+      "4号线",
+      "12号线"
+    ],
+    "facilities": [
+      {
+        "id": "ruc4-lift-in",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "ruc4-lift-out",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "ruc4-ramp",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "ruc4-blind",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "ruc4-toilet",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "ruc4-service",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "ruc12-lift-out",
+        "lines": [
+          "12号线"
+        ]
+      },
+      {
+        "id": "ruc12-lift-in",
+        "lines": [
+          "12号线"
+        ]
+      },
+      {
+        "id": "ruc12-ramp",
+        "lines": [
+          "12号线"
+        ]
+      },
+      {
+        "id": "ruc12-toilet",
+        "lines": [
+          "12号线"
+        ]
+      },
+      {
+        "id": "ruc12-blind",
+        "lines": [
+          "12号线"
+        ]
+      },
+      {
+        "id": "ruc-field-counter",
+        "lines": [
+          "现场观察/待核实"
+        ]
+      },
+      {
+        "id": "ruc-field-obstruction",
+        "lines": [
+          "现场观察/待核实"
+        ]
+      },
+      {
+        "id": "ruc-field-lift-use",
+        "lines": [
+          "现场观察/待核实"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "suzhoujie",
+    "lines": [
+      "10号线",
+      "16号线"
+    ],
+    "facilities": [
+      {
+        "id": "sz10-lift-out",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "sz10-lift-in",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "sz10-ramp",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "sz10-toilet",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "sz10-blind",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "sz10-help",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "sz16-lift-in",
+        "lines": [
+          "16号线"
+        ]
+      },
+      {
+        "id": "sz16-lift-ground",
+        "lines": [
+          "16号线"
+        ]
+      },
+      {
+        "id": "sz16-ramp",
+        "lines": [
+          "16号线"
+        ]
+      },
+      {
+        "id": "sz16-toilet",
+        "lines": [
+          "16号线"
+        ]
+      },
+      {
+        "id": "sz16-help",
+        "lines": [
+          "16号线"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haidianhuangzhuang",
+    "lines": [
+      "4号线",
+      "10号线"
+    ],
+    "facilities": [
+      {
+        "id": "hdhz4-lift-in",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "hdhz4-toilet",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "hdhz4-help",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "hdhz4-service",
+        "lines": [
+          "4号线"
+        ]
+      },
+      {
+        "id": "hdhz10-ramp",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "hdhz10-toilet",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "hdhz10-blind",
+        "lines": [
+          "10号线"
+        ]
+      },
+      {
+        "id": "hdhz10-help",
+        "lines": [
+          "10号线"
+        ]
+      }
+    ]
+  }
+]

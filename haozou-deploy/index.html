@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b76">
+  <meta name="description" content="人民大学、苏州街、海淀黄庄三站无障碍出行信息与众包上报演示。">
+  <title>好走 · 地铁无障碍助手</title>
+  <link rel="icon" type="image/png" href="assets/haozou-logo.png">
+  <link rel="apple-touch-icon" href="assets/haozou-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="indoor-model.css">
+  <link rel="stylesheet" href="hdz-model-viewer.css">
+  <link rel="stylesheet" href="blue-theme.css">
+  <link rel="stylesheet" href="refined-layout.css">
+  <link rel="stylesheet" href="shared-reports.css">
+</head>
+<body>
+  <svg class="ui-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="ui-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9.5 20v-6h5v6"/></symbol>
+    <symbol id="ui-stations" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="7" rx="1.5"/><rect x="13.5" y="4" width="7" height="7" rx="1.5"/><rect x="3.5" y="14" width="7" height="6" rx="1.5"/><rect x="13.5" y="14" width="7" height="6" rx="1.5"/></symbol>
+    <symbol id="ui-report" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM14 3.5v4h4M8 13h7M11.5 9.5v7"/></symbol>
+    <symbol id="ui-records" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 17.5h4"/></symbol>
+    <symbol id="ui-review" viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.4c0 4.3-3.2 7.7-8 9.8-4.8-2.1-8-5.5-8-9.8V6l8-3.2Z"/><path d="m8.5 12 2.4 2.4 4.7-5"/></symbol>
+    <symbol id="ui-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#home" data-nav="home" aria-label="好走首页">
+        <img class="brand-mark" src="assets/haozou-logo.png" alt="" width="44" height="44">
+        <span><strong>好走</strong><small>地铁无障碍助手</small></span>
+      </a>
+      <div class="pilot-label"><span class="live-dot"></span> 北京 · 三站试点</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg><use href="#ui-home"/></svg></span>出行首页</button>
+        <button class="nav-item" data-page="stations"><span class="nav-icon" aria-hidden="true"><svg><use href="#ui-stations"/></svg></span>车站与设施</button>
+        <button class="nav-item" data-page="report"><span class="nav-icon" aria-hidden="true"><svg><use href="#ui-report"/></svg></span>问题上报</button>
+        <button class="nav-item" data-page="mine"><span class="nav-icon" aria-hidden="true"><svg><use href="#ui-records"/></svg></span>我的记录</button>
+        <button class="nav-item" data-page="admin"><span class="nav-icon" aria-hidden="true"><svg><use href="#ui-review"/></svg></span>主创审核</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="text-nav" data-page="sources">资料来源与说明 <span>↗</span></button>
+        <div class="side-version">MVP 演示版 · 数据截至 2026.12</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><img class="brand-mark small-mark" src="assets/haozou-logo.png" alt="" width="28" height="28"><strong>好走</strong></div>
+        <div class="breadcrumb"><span>北京</span><span class="crumb-slash">/</span><strong id="currentSection">出行首页</strong></div>
+        <div class="top-actions"><span class="demo-pill"><i></i>演示数据</span><button class="compact-source" data-page="sources" aria-label="资料来源与说明"><svg aria-hidden="true"><use href="#ui-info"/></svg></button><button class="avatar" id="accountButton" type="button" aria-label="登录或管理账号">登</button></div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="notice-strip"><span class="notice-icon" aria-hidden="true">!</span><p><strong>出发前请核对现场情况。</strong>地图提供普通步行路线，站口位置和设施状态需现场确认。</p><button class="notice-close" aria-label="收起提示">×</button></div>
+
+        <section class="page active" id="page-home">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow light"><span class="eyebrow-line"></span>北京 · 无障碍出行</div>
+              <h1>从你所在的位置，<br><em>走到合适的地铁口。</em></h1>
+              <p>选择出发地和通行需求，查看合适站口。</p>
+              <button class="btn btn-lime" data-scroll="routePlanner">开始规划步行路线 <span>↘</span></button>
+            </div>
+            <div class="hero-graphic" aria-hidden="true"><img src="assets/transit-illustration.svg" alt=""></div>
+          </div>
+
+          <div class="section-heading home-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>步行规划</div><h2>从任意地点前往地铁口</h2><p>先筛选有坡道或直梯记录的站口，再查看步行路线。</p></div><span class="soft-tag" id="mapConnectionStatus">地图服务未配置</span></div>
+          <section class="planner-card" id="routePlanner" aria-labelledby="plannerTitle">
+            <div class="planner-top"><div><span class="step-no">01</span><h3 id="plannerTitle">从哪里出发？</h3></div><span class="planner-hint">输入地址、地点名或当前位置</span></div>
+            <div class="origin-row"><div class="field origin-field"><label for="originInput">出发地</label><input id="originInput" type="text" autocomplete="off" aria-autocomplete="list" aria-controls="originSuggestions" placeholder="输入地点名，如：中国人民大学东门"><small id="originHint">输入后从地图建议中选一个地点，或直接输入完整地址。</small><div id="originSuggestions" class="origin-suggestions" role="listbox" hidden></div></div><button class="btn btn-outline location-button" id="useLocation" type="button"><span>◎</span>使用当前位置</button></div>
+            <div class="planner-fields destination-fields"><label class="field"><span>要去的车站</span><select id="routeStation"></select></label><fieldset class="need-picker"><legend>通行需求</legend><label><input type="radio" name="mobility" value="wheelchair" checked><span>轮椅</span></label><label><input type="radio" name="mobility" value="stroller"><span>婴儿车</span></label><label><input type="radio" name="mobility" value="slow"><span>缓步出行</span></label></fieldset><button class="btn btn-primary" id="findEntrances" type="button">查找合适站口 <span>→</span></button></div>
+            <p class="rule-note"><span>说明</span>站口按运营方公开的坡道/直梯目录筛选；地图路线为普通步行路线，沿途人行道、坡度和临时障碍尚未完成无障碍核验。</p>
+            <button class="link-button" id="previewIndoor" type="button">查看本站站内模型与通行链 →</button>
+          </section>
+          <section class="route-result" id="routeResult" aria-live="polite"></section>
+          <section class="navigation-map" id="navigationMap" hidden aria-label="步行导航结果"><div class="map-panel-heading"><div><strong id="navigationTitle">步行路线</strong><span id="navigationSummary"></span></div><button class="text-button" id="closeNavigation" type="button">收起路线</button></div><div class="map-panel-content"><div id="routeMap" aria-label="地图路线图"></div><div id="walkingPanel" aria-label="步行路线说明"></div></div><p class="map-safety-note">步行路线由地图服务计算，到达位置是地图服务匹配的站口点位；请核对终点确为所选无障碍入口。线路周边无障碍状况尚未验证。</p><div class="journey-return"><button class="btn btn-outline" id="returnToPlanner" type="button">← 返回需求页，调整需求或站口</button></div></section>
+          <section class="indoor-model-card" id="indoorModelSection" aria-labelledby="indoorModelTitle" hidden>
+            <div class="indoor-model-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>站内模型</div><h2 id="indoorModelTitle">站内通行链示意</h2><p id="indoorModelIntro"></p></div><span class="model-scale-note">可旋转 3D · 结构示意</span></div>
+            <div class="indoor-line-picker"><label for="indoorLine">查看线路</label><select id="indoorLine"></select></div>
+            <div class="indoor-model-layout"><div class="indoor-model-visual" id="indoorModelVisual"></div><aside class="indoor-model-notes"><div class="model-legend"><strong>图例</strong><span><i class="legend-line listed"></i>官网明确列出的楼层连接</span><span><i class="legend-line unknown"></i>连接位置或走向待核实</span></div><div class="model-route-note" id="indoorModelRoute"></div><div class="model-data-note" id="indoorModelDataNote"></div><div class="model-source" id="indoorModelSource"></div></aside></div>
+          </section>
+
+          <div class="section-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>试点站点</div><h2>三站试点概览</h2></div><button class="link-button" data-page="stations">查看车站资料 <span>↗</span></button></div>
+          <div class="station-mini-grid" id="stationMiniGrid"></div>
+          <div class="network-strip"><div class="network-heading"><span>站点联系</span><small>京港地铁公布的轨道站间距，不是步行距离</small></div><div class="network-route"><strong>人民大学</strong><span>4号线 · 1,063 米</span><strong>海淀黄庄</strong></div><div class="network-route"><strong>苏州街</strong><span>10号线 · 950 米</span><strong>海淀黄庄</strong></div><a href="https://www.mtr.bj.cn/service/line/distable/line-4.html" target="_blank" rel="noopener noreferrer">4号线来源 ↗</a><a href="https://www.mtr.bj.cn/service/line/distable/line-10.html" target="_blank" rel="noopener noreferrer">10号线来源 ↗</a></div>
+
+        </section>
+
+        <section class="page" id="page-stations">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>车站目录</div><h1>车站与设施</h1><p>运营方按线路公布的设施目录，与现场观察分别记录。</p></div><span class="soft-tag">3 个试点车站</span></div>
+          <div class="station-selector-card"><label class="field"><span>选择车站</span><select id="directoryStation"></select></label><div class="line-tabs" id="lineTabs" role="tablist" aria-label="选择线路"></div></div>
+          <div id="stationProfile"></div>
+          <div class="facility-toolbar"><div><div class="eyebrow"><span class="eyebrow-line"></span>设施目录</div><h2>无障碍设施目录</h2></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="facilitySearch" type="search" placeholder="搜索出口、电梯、卫生间…" aria-label="搜索设施"></label></div>
+          <div class="facility-grid" id="facilityGrid"></div>
+          <div class="observation-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>现场记录</div><h2>项目现场观察</h2></div><span>与运营方线路目录分开记录</span></div>
+          <div class="facility-grid" id="observationGrid"></div>
+          <div class="data-gap-card"><div class="gap-mark">?</div><div><strong>这些关键问题仍需现场采集</strong><p>设施入口的精确坐标、楼层间实际连接关系、是否有台阶/绕行、坡道坡度、当前可用状态，以及出口外非机动车占道情况。</p></div><button class="btn btn-outline" data-page="report">补充一条观察</button></div>
+        </section>
+
+        <section class="page" id="page-report">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>现场上报</div><h1>把现场情况告诉大家</h1><p>报告设施损坏、占道或信息缺漏，主创可集中审核。</p></div><div class="report-stamp"><span>现场</span><strong>记录</strong><i>●</i></div></div>
+          <div class="shared-notice" id="reportAccountNotice" role="status"></div>
+          <div class="report-layout">
+            <form class="report-form" id="reportForm">
+              <div class="form-section-title"><span>01</span><div><h2>问题在哪里？</h2><p>尽量选择具体线路和设施</p></div></div>
+              <div class="form-grid"><label class="field"><span>车站 <b>*</b></span><select id="reportStation" required></select></label><label class="field"><span>线路 <b>*</b></span><select id="reportLine" required></select></label><label class="field full-field"><span>相关设施 <b>*</b></span><select id="reportFacility" required></select></label></div>
+              <div class="form-section-title"><span>02</span><div><h2>发生了什么？</h2><p>选择最接近的一项</p></div></div>
+              <div class="issue-options"><label><input type="radio" name="issue" value="损坏" checked><span class="issue-icon">⚒</span><strong>设施损坏</strong></label><label><input type="radio" name="issue" value="被占用"><span class="issue-icon">▧</span><strong>通道被占</strong></label><label><input type="radio" name="issue" value="缺失"><span class="issue-icon">⌖</span><strong>设施缺失</strong></label><label><input type="radio" name="issue" value="信息不准确"><span class="issue-icon">✎</span><strong>信息不准确</strong></label><label><input type="radio" name="issue" value="其他"><span class="issue-icon">⋯</span><strong>其他</strong></label></div>
+              <label class="field description-field"><span>情况描述 <small>选填</small></span><textarea id="reportDescription" rows="4" maxlength="300" placeholder="请描述你看到的情况、时间或附近标志（不要填写他人姓名或联系方式）"></textarea><span class="char-count"><b id="charCount">0</b>/300</span></label>
+              <div class="field"><span>现场照片 <small>选填，单张不超过 8MB</small></span><label class="upload-box" for="reportPhoto"><input id="reportPhoto" type="file" accept="image/*"><span class="upload-plus">＋</span><strong>选择一张现场照片</strong><small>图片会缩小后随上报提交给主创审核</small><img id="photoPreview" alt="上报照片预览" hidden></label><button class="remove-photo" id="removePhoto" type="button" hidden>移除照片</button></div>
+              <label class="privacy-check"><input type="checkbox" id="privacyAgree" required><span>我确认照片中不含可识别的个人面部或敏感个人信息；我了解此原型不会将数据发送给地铁运营方。</span></label>
+              <div class="form-footer"><span>提交后状态为「待审核」</span><button class="btn btn-primary" type="submit">提交上报 <span>→</span></button></div>
+            </form>
+            <aside class="report-aside"><div class="aside-card blue-aside"><div class="aside-eyebrow">上报指南</div><h3>一条有用的<br>现场观察</h3><ul><li>说明大致时间</li><li>描述附近的出口或标志</li><li>照片注意避开人脸</li><li>不确定时选择“信息不准确”</li></ul><div class="aside-line"></div><span>登录后提交 · 主创审核</span></div><div class="aside-card note-aside"><span class="note-icon">i</span><strong>这不是客服渠道</strong><p>上报不会实时通知运营方。遇到急需协助的情况，请直接联系车站工作人员。</p></div></aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-mine">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>个人记录</div><h1>我的记录</h1><p>查看当前账号提交的上报及审核进度。</p></div></div>
+          <div class="shared-notice" id="mineAccountNotice" role="status"></div>
+          <div id="mineContent" hidden>
+          <div class="profile-banner"><div class="profile-avatar" id="profileAvatar">访</div><div><span>当前账号</span><h2 id="profileName">未登录</h2></div><div class="points-box"><strong id="myPoints">0</strong><span>贡献积分 · 演示</span></div></div>
+          <div class="stat-grid"><div class="stat-card"><span>我的上报</span><strong id="myTotal">0</strong><small>条现场记录</small></div><div class="stat-card"><span>待审核</span><strong id="myPending">0</strong><small>等待演示审核</small></div><div class="stat-card"><span>已核实</span><strong id="myVerified">0</strong><small>已确认的问题</small></div></div>
+          <div class="records-heading"><div><h2>上报历史</h2><p>按提交时间排序</p></div><button class="link-button" data-page="report">＋ 新建上报</button></div>
+          <div id="myReports" class="report-list"></div>
+          <button class="btn btn-outline shared-more" id="mineMore" type="button" hidden>加载更多</button>
+          </div>
+          <div id="legacySection" hidden>
+            <div class="records-heading"><div><h2>旧版浏览器记录</h2><p>仅保存在当前浏览器，尚未上传到共享服务。</p></div></div>
+            <div id="legacyReports" class="report-list"></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-admin">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>主创工作台</div><h1>上报审核</h1><p>集中查看不同账号的现场上报，核实后更新审核状态。</p></div><span class="soft-tag">主创权限</span></div>
+          <div class="shared-notice" id="adminAccess" role="status"></div>
+          <div id="adminContent" hidden>
+          <div class="admin-callout"><span>!</span><p>审核结果保存在共享服务中，不会自动发送给地铁运营方。</p></div>
+          <div class="admin-summary" id="adminSummary"></div>
+          <div class="records-heading"><div><h2>全部账号上报</h2><p>显示上报账号、现场照片与处理状态</p></div><div class="shared-actions"><button class="small-action" id="refreshAdmin" type="button">刷新</button><select id="adminFilter" class="small-select" aria-label="筛选审核状态"><option value="all">全部状态</option><option value="pending">待审核</option><option value="verified">已核实</option><option value="rejected">已排除</option></select></div></div>
+          <div id="adminReports" class="admin-report-list"></div>
+          <button class="btn btn-outline shared-more" id="adminMore" type="button" hidden>加载更多</button>
+          </div>
+        </section>
+
+        <section class="page" id="page-sources">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>数据说明</div><h1>资料来源与数据口径</h1><p>官方公开设施目录用于描述“有哪些设施线索”，不代表实时可用，也不证明路径连续。</p></div><span class="soft-tag">查阅：2026 年 12 月 1 日</span></div>
+          <div class="source-intro"><div class="source-large-icon">↗</div><div><h2>官方目录 × 现场观察 × 演示状态</h2><p>三类信息使用不同标签。若出口名称、设施位置或线路归属有出入，请以现场复核记录为准，后续由项目组统一校正。</p></div></div>
+          <div class="source-station-list" id="sourceStationList"></div>
+          <div class="source-list-card"><h2>项目报告的现场观察</h2><p>《地铁无障碍引导与众包上报系统——产品项目开题报告》记录了人民大学站 2026 年 9—10 月的一次限定时段观察：六个出口 A1、A2、B、D、E、F 中 E、F 设置坡道；直梯两小时使用 47 次；客服中心台面约 1.1 米且底部为封闭玻璃隔断；站外存在机动车/非机动车占道现象。报告特别说明其为发现性观察，不作统计推断。</p><div class="source-conflict"><strong>需要现场对照：</strong>运营方公开页面按线路列示的入口与设施信息，和项目报告的出口范围及坡道记录并不完全一致。本原型保留两类记录，并将站口级归属、实际连通关系标为“待核实”。</div></div>
+          <div class="source-list-card"><h2>重要边界</h2><ul class="boundary-list"><li>步行路线从出发地规划到地图服务匹配的站口位置；地图路线不等于无障碍路线，站口终点仍需现场核对。</li><li>设施目录来自公开页面，当前是否运行、是否临时关闭或被占用未知。</li><li>使用共享服务时，上报文字和照片保存在该服务中，由主创账号查看。请勿上传人脸、联系方式等个人信息。</li><li>上线前需要实地核验、与运营方确认数据口径，并完成个人信息与照片管理审查。</li></ul></div>
+        </section>
+
+      <footer class="page-footer"><span>好走 · 北京三站无障碍出行原型</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="facilityDialog" class="facility-dialog"><button class="dialog-close" aria-label="关闭详情">×</button><div id="facilityDialogContent"></div></dialog>
+  <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+    <button class="account-close" type="button" aria-label="关闭账号窗口">×</button>
+    <div id="accountDialogContent"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="map-config.js"></script>
+  <script src="vendor/three-r147/three.min.js"></script>
+  <script src="vendor/three-r147/OrbitControls.js"></script>
+  <script src="vendor/three-r147/GLTFLoader.js"></script>
+  <script src="hdz-offline-data.js"></script>
+  <script src="hdz-model-viewer.js"></script>
+  <script src="ruc-model-data.js"></script>
+  <script src="szj-model-data.js"></script>
+  <script src="ruc-route-rules.js"></script>
+  <script src="ruc-model-viewer.js"></script>
+  <script src="indoor-3d.js"></script>
+  <script src="shared-reports.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

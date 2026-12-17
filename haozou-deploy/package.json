@@ -1,0 +1,12 @@
+{
+  "name": "haozou-accessibility",
+  "version": "1.0.0",
+  "private": true,
+  "description": "好走地铁无障碍路线与共享上报试用版",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node shared-server.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "catalog": "node tools/build-report-catalog.cjs"
+  }
+}

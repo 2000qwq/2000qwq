@@ -1,0 +1,57 @@
+/* 好走蓝色主题。线路图例和警告、故障等状态颜色保留原有含义。 */
+:root {
+  --navy: #173b76;
+  --navy-2: #1c4d8b;
+  --ink: #172e49;
+  --muted: #526b84;
+  --soft: #eaf2fc;
+  --line: #d5e2f0;
+  --canvas: #f2f6fc;
+  --accent-light: #a9d5ff;
+  --lime: var(--accent-light);
+  --teal: #2468b0;
+  --blue: #2468b0;
+  --shadow: 0 12px 32px rgba(23, 59, 118, .09);
+}
+
+.brand-mark {
+  display: block;
+  background: transparent;
+  object-fit: cover;
+  border-radius: 23%;
+  box-shadow: 0 3px 9px rgba(23, 59, 118, .16);
+}
+.hero { background: linear-gradient(112deg, #152f60 0%, #194b88 64%, #2466a8 100%); }
+.hero p { color: #d3e3f7; }
+.hero-index { color: #b1c9e4; }
+.eyebrow-line { background: #4c8bd1; }
+.route-line, .route-line:after { border-color: #8dc3ff; }
+.route-node { background: #a9d5ff; border-color: #19477a; box-shadow: 0 0 0 2px #a9d5ff; }
+.btn-lime { color: #143864; }
+.btn-primary:hover { background: #205394; }
+.btn-outline:hover, .nav-item:hover, .text-nav:hover { background: #eaf2fc; }
+.nav-item.active { background: var(--navy); color: #fff; }
+.fact-icon, .step-no, .form-section-title > span, .source-large-icon, .entrance-icon {
+  background: #e4effd;
+  color: #245e9f;
+}
+.need-picker input:checked + span, .issue-options label:has(input:checked) {
+  background: #eaf3ff;
+  color: #194d88;
+  border-color: #76a8df;
+}
+.result-banner:not(.warn) { background: #f0f6ff; border-color: #d3e3f6; }
+.result-banner:not(.warn) .result-symbol { background: #dcecff; color: #205b9b; }
+.data-tag.official { background: #e7f1ff; color: #245b99; }
+.aside-eyebrow, .report-stamp i { color: #75a8e3; }
+.model-route-note { background: #eff6ff; border-color: #d6e5f7; }
+.hdz-stage, .hdz-loading { background: #edf4fc; }
+.hdz-route button { background: #245fa5; border-color: #245fa5; }
+.hdz-preset button, .ruc-viewer .ruc-steps button[aria-pressed="true"] {
+  background: #e4effd;
+  color: #194d88;
+  border-color: #91b7e4;
+}
+.hdz-lift-pin, .hdz-lift-pin::after { background: #245fa5 !important; }
+.hdz-viewer button:focus-visible, .hdz-viewer select:focus-visible,
+.hdz-viewer input:focus-visible { outline-color: #4c8bd1; }
